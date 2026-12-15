@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflecteren</title>
+<meta name="description" content="Reflectieformulieren voor leerlingen: drie of vier keer per jaar invullen op je eigen apparaat, en downloaden als PDF of tekst voor LEO.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor"/><path d="M9 21 L14 15 L18 18 L24 10" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reflecteren</span></a>
+  <nav class="menu" aria-label="Menu">
+    <a href="#/" data-r="home">Start</a>
+    <a href="#/jaar" data-r="jaar">Mijn jaar</a>
+    <a href="#/papier" data-r="papier">Op papier</a>
+    <a href="#/bewaren" data-r="bewaren">Bewaren</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="voet">
+  <p>Wat je invult blijft op dit apparaat. Niemand anders kan het zien, ook je coach niet, tot jij het zelf deelt.</p>
+  <p>Gemaakt door Kamiel Jacobs · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
