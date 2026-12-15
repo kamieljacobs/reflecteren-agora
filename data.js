@@ -13,37 +13,39 @@ const KOMPASHINT='Geef elke arm een cijfer van 1 (bijna niet) tot 5 (helemaal).'
 
 /* ---------- vaste kern: mijn kompas ---------- */
 const KERN={
- 1:[{t:'intro',x:'Dit deel vul je *elke keer* in. Zo zie je hoe jouw koers verandert door het jaar.'},
-  {t:'start',id:'titel',s:['Als deze periode een titel had, dan was het…'],n:1},
-  {t:'start',s:['Deze periode werkte ik aan deze challenges:','De challenge die er het meest toe deed:'],n:1},
+ 1:[{t:'intro',x:'Dit deel vul je *elke keer* in. Zo zie je hoe jij verandert door het jaar.'},
+  {t:'start',id:'titel',s:['*Terugblik:* als deze periode een titel had, dan was het…'],n:1},
+  {t:'start',s:['*Challenges:* hier werkte ik aan…','*Trots:* hier ben ik trots op…','*Motivatie:* dit gaf me energie…','*Leren:* dit heb ik geleerd…','*Samen:* iemand die mij hielp, of die ik hielp…'],n:1},
   {t:'kompas',id:'kompas',q:'Mijn kompas',hint:KOMPASHINT},
   {t:'vorig'},
-  {t:'start',s:['Waar ik vorige keer heen wilde, en waar ik nu ben:','Een moment waarop ik trots was:'],n:1},
-  {t:'start',goal:1,s:['Hier wil ik nu heen:'],n:1},
-  {t:'start',s:['Mijn eerste stap:','Dit of deze persoon heb ik nodig:'],n:1},
+  {t:'start',s:['*Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…'],n:1},
+  {t:'start',goal:1,s:['Hier wil ik nu heen…'],n:1},
+  {t:'start',s:['Mijn eerste stap…'],n:1},
   {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}],
- 2:[{t:'intro',x:'Dit deel vul je *elke keer* in. Zo zie je hoe jouw koers verandert door het jaar.'},
-  {t:'open',id:'titel',q:'Mijn periode in één zin',hint:'Als deze periode een titel had…',n:1},
-  {t:'open',q:'Mijn challenges, en welke deed er het meest toe? Waarom?',n:2},
+ 2:[{t:'intro',x:'Dit deel vul je *elke keer* in. Zo zie je hoe jij verandert door het jaar.'},
+  {t:'open',id:'titel',q:'*Terugblik:* mijn periode in één zin',hint:'Als het een titel had…',n:1},
+  {t:'open',q:'*Challenges:* waar werkte ik aan, en welke deed er het meest toe?',n:2},
+  {t:'two',c:[{t:'open',q:'*Trots:* waar ben ik trots op, en wat deed ik zelf waardoor het lukte?',n:2},{t:'open',q:'*Motivatie:* wat gaf me energie, en wat kostte energie?',n:2}]},
+  {t:'two',c:[{t:'open',q:'*Leren:* wat heb ik geleerd, en welke manier van leren werkte?',n:2},{t:'open',q:'*Samen:* voor wie deed ik ertoe, en wie voor mij?',n:2}]},
   {t:'kompas',id:'kompas',q:'Mijn kompas',hint:KOMPASHINT},
-  {t:'two',c:[{t:'open',q:'Mijn sterkste arm: waar zie ik dat aan?',n:2},{t:'open',q:'Mijn zwakste arm: wat zou helpen?',n:2}]},
   {t:'vorig'},
-  {t:'open',q:'Mijn koers van vorige keer: waar ben ik uitgekomen, en hoe kwam dat?',n:2},
-  {t:'open',q:'Iets wat ik deze periode van mezelf zag',n:1},
+  {t:'open',q:'*Koers:* waar wilde ik vorige keer heen, waar ben ik uitgekomen, en hoe kwam dat?',n:2},
   {t:'two',c:[{t:'open',goal:1,q:'Hier wil ik nu heen',hint:'En hoe weet ik dat ik er ben?',n:2},{t:'open',q:'Wat of wie heb ik nodig?',n:2}]},
   {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}],
  3:[{t:'intro',x:'Dit deel vul je *elke keer* in. Het kompas is je anker; leg je vorm daarna naast die van de vorige keer.'},
-  {t:'open',id:'titel',q:'Mijn periode in één zin',hint:'Als deze periode een titel had…',n:1},
-  {t:'open',q:'Mijn challenges, en welke deed er het meest toe? Waarom?',n:2},
+  {t:'open',id:'titel',q:'*Terugblik:* mijn periode in één zin',n:1},
+  {t:'open',q:'*Challenges:* welke deed er het meest toe, en wat zegt dat over wat ik belangrijk vind?',n:2},
+  {t:'two',c:[{t:'open',q:'*Trots:* wat maakte dat mogelijk: ik zelf, anderen of de omstandigheden?',n:2},{t:'open',q:'*Motivatie:* wanneer deed ik iets omdat ik het wilde, en wanneer omdat het moest?',n:2}]},
+  {t:'two',c:[{t:'open',q:'*Leren:* welke aanpak werkte, en hoe weet ik dat?',n:2},{t:'open',q:'*Samen:* waar liep het goed, waar schuurde het, en wat was mijn aandeel?',n:2}]},
   {t:'kompas',id:'kompas',q:'Mijn kompas',hint:KOMPASHINT},
   {t:'open',q:'Vergelijk je vorm met de vorige keer. Wat is veranderd, en wat zegt dat over jou?',n:2},
   {t:'vorig'},
-  {t:'open',q:'Mijn koers van vorige keer: waar ben ik uitgekomen? Wat leerde ik over hoe ik werk?',n:2},
-  {t:'table',goal:1,q:'Mijn koers voor de komende periode (WOOP)',h:['','Ingevuld'],rows:WOOP},
+  {t:'open',q:'*Koers:* waar ben ik uitgekomen ten opzichte van vorige keer? Wat leerde ik over hoe ik werk?',n:2},
+  {t:'two',c:[{t:'open',goal:1,q:'Hier wil ik nu heen, en mijn eerste stap',n:2},{t:'open',q:'Wat kan me tegenhouden, en wat doe ik dan?',hint:'Als … dan …',n:2}]},
   {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}]
 };
 
-/* ---------- blends ---------- */
+/* ---------- thema’s ---------- */
 const WAAROM=['Het moet van een ander','Anders voel ik me schuldig','Ik vind het belangrijk','Het past bij wie ik ben','Ik vind het gewoon leuk'];
 const LEER=['Ik maak een planning en houd me eraan.','Ik begin op tijd.','Ik weet welke manier van leren bij een taak past.','Ik vraag hulp als ik vastloop.','Ik controleer mijn werk voordat ik het inlever.'];
 const SAMEN=['Ik luister naar de ideeën van anderen.','Ik doe mijn deel van het werk.','Ik geef eerlijke en vriendelijke feedback.','Ik kan feedback aannemen.','Anderen kunnen op mij rekenen.'];

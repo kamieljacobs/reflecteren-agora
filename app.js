@@ -200,39 +200,39 @@ function status(n){const m=S.momenten[n];if(!heeft(n))return ['leeg','Nog niet b
 
 function home(){setMenu('home');document.documentElement.style.setProperty('--ac','#6b7280');
  app.innerHTML=`<section class="held"><h1>Reflecteren</h1><p>Drie of vier keer per jaar sta je even stil: waar sta je, hoe ging het, en waar wil je heen? Je vult het hier in, op je eigen apparaat, en zet het daarna in LEO.</p></section>
- <div class="stappen3"><div><i>1</i><b>Mijn kompas</b><span>Elke keer hetzelfde, zodat je ziet hoe je verandert.</span></div><div><i>2</i><b>Een blend naar keuze</b><span>Kies waar je dit keer inzicht in wilt krijgen, op jouw niveau.</span></div><div><i>3</i><b>Downloaden</b><span>Als PDF of als tekst om in LEO te zetten.</span></div></div>
+ <div class="stappen3"><div><i>1</i><b>Mijn kompas</b><span>Elke keer hetzelfde, zodat je ziet hoe je verandert.</span></div><div><i>2</i><b>Een thema naar keuze</b><span>Kies waar je dit keer inzicht in wilt krijgen, op jouw niveau.</span></div><div><i>3</i><b>Downloaden</b><span>Als PDF of als tekst om in LEO te zetten.</span></div></div>
  <h2 class="kop">Kies je reflectiemoment</h2><div class="momenten">${MOM.map(n=>{const [c,t]=status(n);const m=S.momenten[n];return `<button class="mom ${c}" data-m="${n}"><span class="st">Moment</span><span class="nr">${n}</span><span class="tag">${t}</span>${m&&heeft(n)?`<span class="st">${datumNL(m.datum)}${m.blend&&blend(m.blend)?' · '+esc(blend(m.blend).n):''}</span>`:''}</button>`}).join('')}</div>
  <div class="naam"><label for="naam">Je naam</label><input type="text" id="naam" value="${esc(S.naam)}" placeholder="Komt alleen bovenaan je PDF" autocomplete="name"></div>
  <p class="leeg" style="font-size:15px;margin-top:22px">Werk je op een ander apparaat of op een gedeelde laptop? Download aan het eind je PDF, en bewaar je jaar via <a href="#/bewaren">Bewaren</a>.</p>`;
  $('#naam').oninput=e=>{S.naam=e.target.value;save()};
- app.querySelectorAll('.mom').forEach(b=>b.onclick=()=>{const n=+b.dataset.m;const m=mom(n);save(1);location.hash=`#/m/${n}/${m.klaar?'klaar':m.blend?'blend':'kern'}`})}
+ app.querySelectorAll('.mom').forEach(b=>b.onclick=()=>{const n=+b.dataset.m;const m=mom(n);save(1);location.hash=`#/m/${n}/${m.klaar?'klaar':m.blend?'thema':'kern'}`})}
 
-function balk(n,stap){const m=S.momenten[n];const st=[['kern','Mijn kompas'],['kies','Kies een blend'],['blend','Je blend'],['klaar','Downloaden']];const i=st.findIndex(s=>s[0]===stap);
+function balk(n,stap){const m=S.momenten[n];const st=[['kern','Mijn kompas'],['kies','Kies een thema'],['thema','Je thema'],['klaar','Downloaden']];const i=st.findIndex(s=>s[0]===stap);
  return `<nav class="balk" aria-label="Stappen">${st.map((s,j)=>{const ok=j<=i||(j===2&&m.blend)||(j===3&&m.blend);return ok?`<a href="#/m/${n}/${s[0]}" class="${j===i?'nu':j<i?'af':''}" ${j===i?'aria-current="step"':''}>${j+1}. ${s[1]}</a>`:`<span>${j+1}. ${s[1]}</span>`}).join('')}</nav>`}
 function nivKnoppen(cur){return `<div class="niv" role="group" aria-label="Niveau">${[1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n===cur}">${dots(n)} ${NIV[n]}</button>`).join('')}</div>`}
 function ctxFor(n){const [pn,pm]=vorigMoment(n);return {m:S.momenten[n],prev:pm,prevNr:pn}}
 
 function kern(n){const m=mom(n);document.documentElement.style.setProperty('--ac','#4b5563');setMenu('');
  app.innerHTML=`${balk(n,'kern')}<div class="paginakop"><div><h1>Mijn kompas</h1><p class="sub">Reflectiemoment ${n} · <label>datum <input type="date" id="datum" value="${esc(m.datum)}" style="width:auto;padding:4px 8px"></label></p></div>${nivKnoppen(m.kernNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.kernNiv])} Kies het niveau dat bij je past.</p><div id="f"></div>
- <div class="onder"><a class="btn" href="#/">← Terug</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/kies">Verder: kies een blend →</a></div>`;
+ <div class="onder"><a class="btn" href="#/">← Terug</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/kies">Verder: kies een thema →</a></div>`;
  $('#f').append(form(KERN[m.kernNiv],ctxFor(n),'k'+m.kernNiv+'.','#4b5563'));
  $('#datum').onchange=e=>{m.datum=e.target.value;save()};
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.kernNiv=+b.dataset.n;save(1);kern(n)}}
 
 function kies(n){const m=mom(n);setMenu('');document.documentElement.style.setProperty('--ac',m.blend?blend(m.blend).k:'#4b5563');
  const eerder=id=>MOM.filter(i=>i!==n&&S.momenten[i]&&S.momenten[i].blend===id);
- app.innerHTML=`${balk(n,'kies')}<div class="paginakop"><div><h1>Kies een blend</h1><p class="sub">Kies deze als je inzicht wilt krijgen in…</p></div></div>
+ app.innerHTML=`${balk(n,'kies')}<div class="paginakop"><div><h1>Kies een thema</h1><p class="sub">Kies deze als je inzicht wilt krijgen in…</p></div></div>
  <div class="blends">${BLENDS.map(b=>{const e=eerder(b.id);return `<button class="bl" style="--c:${b.k}" data-b="${b.id}" aria-pressed="${m.blend===b.id}"><b>${esc(b.n)}</b><span>${esc(b.kiesals)}</span>${e.length?`<span class="gedaan">Gekozen bij moment ${e.join(' en ')}</span>`:''}</button>`}).join('')}</div>
  <h2 class="kop">Kies je niveau</h2><div class="nivkeus">${[1,2,3].map(v=>`<button class="nk" data-n="${v}" aria-pressed="${m.blendNiv===v}"><b>${dots(v)} ${NIV[v]}</b><span>Kies dit als ${esc(NIVKIES[v])}</span></button>`).join('')}</div>
- <p class="leeg" style="font-size:15px">Tip: probeer dit jaar verschillende blends. Is een niveau te makkelijk? Kies de volgende keer een hoger niveau.</p>
+ <p class="leeg" style="font-size:15px">Tip: probeer dit jaar verschillende thema’s. Is een niveau te makkelijk? Kies de volgende keer een hoger niveau.</p>
  <div class="onder"><a class="btn" href="#/m/${n}/kern">← Mijn kompas</a><button class="btn hoofd" id="door" ${m.blend?'':'disabled'}>Verder →</button></div>`;
  app.querySelector('.blends').onclick=e=>{const b=e.target.closest('.bl');if(!b)return;m.blend=b.dataset.b;save(1);kies(n);$('#door').focus()};
  app.querySelector('.nivkeus').onclick=e=>{const b=e.target.closest('.nk');if(!b)return;m.blendNiv=+b.dataset.n;save(1);kies(n)};
- $('#door').onclick=()=>location.hash=`#/m/${n}/blend`}
+ $('#door').onclick=()=>location.hash=`#/m/${n}/thema`}
 
 function blendScherm(n){const m=mom(n);const bl=blend(m.blend);if(!bl){location.hash=`#/m/${n}/kies`;return}setMenu('');document.documentElement.style.setProperty('--ac',bl.k);
  app.innerHTML=`${balk(n,'blend')}<div class="paginakop"><div><h1>${esc(bl.n)}</h1><p class="sub">Reflectiemoment ${n} · inzicht in ${esc(bl.kiesals.replace(/\.$/,''))}</p></div>${nivKnoppen(m.blendNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.blendNiv])}</p><div id="f"></div>
- <div class="onder"><a class="btn" href="#/m/${n}/kies">← Andere blend</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/klaar" id="klaarbtn">Klaar: downloaden →</a></div>`;
+ <div class="onder"><a class="btn" href="#/m/${n}/kies">← Ander thema</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/klaar" id="klaarbtn">Klaar: downloaden →</a></div>`;
  $('#f').append(form(bl.niv[m.blendNiv],ctxFor(n),'b.'+bl.id+'.'+m.blendNiv+'.',bl.k));
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.blendNiv=+b.dataset.n;save(1);blendScherm(n)}}
 
@@ -243,7 +243,7 @@ function klaar(n){const m=mom(n);const bl=blend(m.blend);m.klaar=true;save(1);se
  <ol><li><b>PDF:</b> download het bestand en voeg het toe in LEO.</li><li><b>Tekst:</b> kopieer je antwoorden en plak ze in een tekstveld in LEO.</li></ol>
  ${filled(k)?`<div><h2>Jouw kompas</h2>${kompasSVG([{v:k,c:'var(--ac)'}],true)}</div>`:''}
  <p class="leeg" style="font-size:15px;margin:0">Werk je op een gedeelde laptop? Download dan ook je jaar via <a href="#/bewaren">Bewaren</a>, zodat je het de volgende keer terug kunt zetten.</p></div>
- <div class="onder"><a class="btn" href="#/m/${n}/blend">← Terug naar je blend</a><a class="btn" href="#/jaar">Bekijk mijn jaar →</a></div>`;
+ <div class="onder"><a class="btn" href="#/m/${n}/thema">← Terug naar je thema</a><a class="btn" href="#/jaar">Bekijk mijn jaar →</a></div>`;
  $('#pdf').onclick=()=>{try{momentPDF(n);toast('Je PDF wordt gedownload')}catch(e){console.error(e);toast('Downloaden lukte niet. Probeer "Kopieer als tekst".')}};
  $('#kopieer').onclick=()=>kopieer(alsTekst(n))}
 function kopieer(t){const ok=()=>toast('Gekopieerd. Plak het in LEO.');
@@ -281,7 +281,7 @@ function load2(){S.naam=S.naam||'';S.jaar=S.jaar||schooljaar();S.momenten=S.mome
 
 /* ---------- router ---------- */
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
- if(h[0]==='m'&&MOM.includes(+h[1])){const n=+h[1];({kern,kies,blend:blendScherm,klaar}[h[2]]||kern)(n)}
+ if(h[0]==='m'&&MOM.includes(+h[1])){const n=+h[1];({kern,kies,thema:blendScherm,klaar}[h[2]]||kern)(n)}
  else if(h[0]==='jaar')jaar();else if(h[0]==='papier')papier();else if(h[0]==='bewaren')bewaren();else home();
  const b=$('#bewaard');if(b)b.textContent='Wordt vanzelf bewaard op dit apparaat';window.scrollTo(0,0);app.focus({preventScroll:true})}
 addEventListener('hashchange',route);route();
