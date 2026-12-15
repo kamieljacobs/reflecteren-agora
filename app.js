@@ -14,7 +14,7 @@ const KEY='reflecteren-v1';
 const schooljaar=(d=new Date())=>{const y=d.getFullYear();return d.getMonth()>=7?`${y}-${y+1}`:`${y-1}-${y}`};
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
- if(!S||typeof S!=='object')S={};S.naam=S.naam||'';S.jaar=S.jaar||schooljaar();S.momenten=S.momenten||{}}
+ if(!S||typeof S!=='object')S={};S.naam=S.naam||'';S.jaar=S.jaar||schooljaar();S.momenten=S.momenten||{};S.thema=S.thema||{}}
 let saveT=null,opslagOk=true;
 function save(now){clearTimeout(saveT);const f=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));opslagOk=true}catch(e){opslagOk=false}const b=$('#bewaard');if(b)b.textContent=opslagOk?'Bewaard op dit apparaat':'Bewaren lukt niet in deze browser. Download je werk voordat je stopt.'};now?f():saveT=setTimeout(f,400)}
 load();
@@ -146,8 +146,9 @@ function momentItems(n){const m=S.momenten[n];const secs=[{titel:`Mijn kompas ·
  const bl=blend(m.blend);if(bl)secs.push({titel:`${bl.n} · niveau ${NIV[m.blendNiv]}`,kleur:bl.k,items:items(bl.niv[m.blendNiv],m,'b.'+bl.id+'.'+m.blendNiv+'.')});return secs}
 
 /* ---------- tekst voor LEO ---------- */
-function alsTekst(n){const m=S.momenten[n];const L=[`REFLECTIEMOMENT ${n}`+(S.naam?` · ${S.naam}`:'')+` · ${datumNL(m.datum)}`,''];
- momentItems(n).forEach(sec=>{L.push(sec.titel.toUpperCase());L.push('');sec.items.forEach(it=>{
+function alsTekst(n){const m=S.momenten[n];return tekstVan(`REFLECTIEMOMENT ${n}`+(S.naam?` · ${S.naam}`:'')+` · ${datumNL(m.datum)}`,momentItems(n))}
+function tekstVan(kop,secs){const L=[kop,''];
+ secs.forEach(sec=>{L.push(sec.titel.toUpperCase());L.push('');sec.items.forEach(it=>{
   if(it.t==='text'){L.push(it.q);L.push(it.v.trim()?it.v.trim():'-');L.push('')}
   else if(it.t==='list'){L.push(it.q);L.push(it.v.length?it.v.map(x=>'- '+x).join('\n'):'-');L.push('')}
   else if(it.t==='scale'){if(it.q)L.push(it.q+' (1 tot 5)');it.rows.forEach(r=>L.push(`- ${r[0]} ${r[1]||'-'}${r[2]?` (${r[2]})`:''}`));L.push('')}
@@ -201,8 +202,9 @@ function status(n){const m=S.momenten[n];if(!heeft(n))return ['leeg','Nog niet b
 function home(){setMenu('home');document.documentElement.style.setProperty('--ac','#6b7280');
  app.innerHTML=`<section class="held"><h1>Reflecteren</h1><p>Drie of vier keer per jaar sta je even stil: waar sta je, hoe ging het, en waar wil je heen? Je vult het hier in, op je eigen apparaat, en zet het daarna in LEO.</p></section>
  <div class="stappen3"><div><i>1</i><b>Mijn kompas</b><span>Elke keer hetzelfde, zodat je ziet hoe je verandert.</span></div><div><i>2</i><b>Een thema naar keuze</b><span>Kies waar je dit keer inzicht in wilt krijgen, op jouw niveau.</span></div><div><i>3</i><b>Downloaden</b><span>Als PDF of als tekst om in LEO te zetten.</span></div></div>
- <h2 class="kop">Kies je reflectiemoment</h2><div class="momenten">${MOM.map(n=>{const [c,t]=status(n);const m=S.momenten[n];return `<button class="mom ${c}" data-m="${n}"><span class="st">Moment</span><span class="nr">${n}</span><span class="tag">${t}</span>${m&&heeft(n)?`<span class="st">${datumNL(m.datum)}${m.blend&&blend(m.blend)?' · '+esc(blend(m.blend).n):''}</span>`:''}</button>`}).join('')}</div>
  <div class="naam"><label for="naam">Je naam</label><input type="text" id="naam" value="${esc(S.naam)}" placeholder="Komt alleen bovenaan je PDF" autocomplete="name"></div>
+ <h2 class="kop">Kies je reflectiemoment</h2><div class="momenten">${MOM.map(n=>{const [c,t]=status(n);const m=S.momenten[n];return `<button class="mom ${c}" data-m="${n}"><span class="st">Moment</span><span class="nr">${n}</span><span class="tag">${t}</span>${m&&heeft(n)?`<span class="st">${datumNL(m.datum)}${m.blend&&blend(m.blend)?' · '+esc(blend(m.blend).n):''}</span>`:''}</button>`}).join('')}</div>
+ <h2 class="kop">Of werk los aan een thema</h2>${themaKaarten(id=>'#/t/'+id)}
  <p class="leeg" style="font-size:15px;margin-top:22px">Werk je op een ander apparaat of op een gedeelde laptop? Download aan het eind je PDF, en bewaar je jaar via <a href="#/bewaren">Bewaren</a>.</p>`;
  $('#naam').oninput=e=>{S.naam=e.target.value;save()};
  app.querySelectorAll('.mom').forEach(b=>b.onclick=()=>{const n=+b.dataset.m;const m=mom(n);save(1);location.hash=`#/m/${n}/${m.klaar?'klaar':m.blend?'thema':'kern'}`})}
@@ -250,6 +252,21 @@ function kopieer(t){const ok=()=>toast('Gekopieerd. Plak het in LEO.');
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>fallback());else fallback();
  function fallback(){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;left:-9999px';document.body.append(x);x.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopiëren lukte niet')}x.remove()}}
 
+const themaKaarten=href=>`<div class="blends">${BLENDS.map(b=>{const t=S.thema[b.id];const bezig=t&&filled(t.a);return `<a class="bl" style="--c:${b.k};text-decoration:none" href="${href(b.id)}"><b>${esc(b.n)}</b><span>${esc(b.kiesals)}</span>${bezig?'<span class="gedaan">Je bent hier al mee bezig</span>':''}</a>`}).join('')}</div>`;
+function themas(){setMenu('themas');document.documentElement.style.setProperty('--ac','#4b5563');
+ app.innerHTML=`<div class="paginakop"><div><h1>Thema’s</h1><p class="sub">Werk los aan een thema, wanneer je wilt. Kies het thema waar je inzicht in wilt krijgen.</p></div></div>${themaKaarten(id=>'#/t/'+id)}
+ <p class="leeg" style="font-size:15px;margin-top:18px">Bij een reflectiemoment vul je eerst je kompas in en kies je daarna een thema. Dat begin je op de <a href="#/">startpagina</a>.</p>`}
+function themaLos(id){const bl=blend(id);if(!bl){location.hash='#/themas';return}setMenu('themas');document.documentElement.style.setProperty('--ac',bl.k);
+ if(!S.thema[id])S.thema[id]={datum:vandaag(),blend:id,blendNiv:1,a:{}};const m=S.thema[id];
+ app.innerHTML=`<p style="margin:6px 0 14px"><a href="#/themas">← Alle thema’s</a></p><div class="paginakop"><div><h1>${esc(bl.n)}</h1><p class="sub">Inzicht in ${esc(bl.kiesals.replace(/\.$/,''))} · <label>datum <input type="date" id="datum" value="${esc(m.datum)}" style="width:auto;padding:4px 8px"></label></p></div>${nivKnoppen(m.blendNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.blendNiv])}</p><div id="f"></div>
+ <div class="onder"><span class="bewaard" id="bewaard"></span><div class="rij"><button class="btn" id="kopieer">Kopieer als tekst</button><button class="btn hoofd" id="pdf">Download als PDF</button></div></div>`;
+ $('#f').append(form(bl.niv[m.blendNiv],{m,prev:null,prevNr:0},'b.'+bl.id+'.'+m.blendNiv+'.',bl.k));
+ $('#datum').onchange=e=>{m.datum=e.target.value;save()};
+ app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.blendNiv=+b.dataset.n;save(1);themaLos(id)};
+ const secs=()=>[{titel:`${bl.n} · niveau ${NIV[m.blendNiv]}`,kleur:bl.k,items:items(bl.niv[m.blendNiv],m,'b.'+bl.id+'.'+m.blendNiv+'.')}];
+ $('#pdf').onclick=()=>{try{maakPDF(bl.n,secs(),`reflectie-${bl.id}-${m.datum}.pdf`,[S.naam,datumNL(m.datum)].filter(Boolean).join(' · '));toast('Je PDF wordt gedownload')}catch(e){console.error(e);toast('Downloaden lukte niet. Probeer "Kopieer als tekst".')}};
+ $('#kopieer').onclick=()=>kopieer(tekstVan(bl.n.toUpperCase()+(S.naam?` · ${S.naam}`:'')+` · ${datumNL(m.datum)}`,secs()))}
+
 function jaar(){setMenu('jaar');document.documentElement.style.setProperty('--ac','#4b5563');
  const KL=['#e4572e','#f2b134','#17a398','#2f6db5'];const ms=MOM.filter(heeft);
  const shapes=ms.map(n=>({v:S.momenten[n].a.kompas||[],c:KL[n-1]}));
@@ -277,12 +294,12 @@ function bewaren(){setMenu('bewaren');document.documentElement.style.setProperty
  $('#exp').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`mijn-reflecties-${S.jaar}.json`;document.body.append(a);a.click();a.remove();toast('Je bestand wordt gedownload')};
  $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d.momenten!=='object')throw 0;S=d;load2();save(1);toast('Je jaar staat weer terug');location.hash='#/jaar'}catch(x){toast('Dit bestand kan ik niet lezen')}};r.readAsText(f)};
  $('#wis').onclick=()=>{$('#wisrij').innerHTML='<span>Zeker weten? Dit kun je niet terugdraaien.</span> <button class="btn gevaar" id="ja">Ja, wis alles</button> <button class="btn" id="nee">Nee</button>';$('#ja').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();toast('Alles is gewist');location.hash='#/'};$('#nee').onclick=bewaren}}
-function load2(){S.naam=S.naam||'';S.jaar=S.jaar||schooljaar();S.momenten=S.momenten||{}}
+function load2(){S.naam=S.naam||'';S.jaar=S.jaar||schooljaar();S.momenten=S.momenten||{};S.thema=S.thema||{}}
 
 /* ---------- router ---------- */
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
  if(h[0]==='m'&&MOM.includes(+h[1])){const n=+h[1];({kern,kies,thema:blendScherm,klaar}[h[2]]||kern)(n)}
- else if(h[0]==='jaar')jaar();else if(h[0]==='papier')papier();else if(h[0]==='bewaren')bewaren();else home();
+ else if(h[0]==='t'&&h[1])themaLos(h[1]);else if(h[0]==='themas')themas();else if(h[0]==='jaar')jaar();else if(h[0]==='papier')papier();else if(h[0]==='bewaren')bewaren();else home();
  const b=$('#bewaard');if(b)b.textContent='Wordt vanzelf bewaard op dit apparaat';window.scrollTo(0,0);app.focus({preventScroll:true})}
 addEventListener('hashchange',route);route();
 window.__R={S:()=>S,alsTekst,momentItems};
