@@ -50,6 +50,7 @@ const ARMEN=[['Nieuwsgierigheid','Ik werk aan dingen die ik echt wil weten.'],['
 const SCH='1 = helemaal niet · 5 = helemaal wel';
 const WOOP=['*Wens:* waar wil ik heen?','*Uitkomst:* wat levert het op?','*Obstakel:* wat in mij kan het tegenhouden?','*Plan:* als … dan doe ik …'];
 const KOMPASHINT='Geef elke arm een cijfer van 1 (bijna niet) tot 5 (helemaal).';
+const KOMPASUITLEG='Het kompas laat zien hoe het nu met je gaat, op zes punten. Geef elk punt een cijfer van 1 (bijna niet) tot 5 (helemaal). Hoe verder een stip naar buiten staat, hoe sterker dat punt nu voor je is. Samen maken de stippen jouw vorm. Die vorm verandert door het jaar: zo zie je waar je groeit en waar je nog aandacht aan wilt geven.';
 
 /* ---------- vaste kern: mijn kompas ---------- */
 const KERN={
