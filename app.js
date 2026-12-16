@@ -320,13 +320,15 @@ function jaar(){setMenu('jaar');document.documentElement.style.setProperty('--ac
  const jp=$('#jpdf');if(jp)jp.onclick=()=>{const secs=[{titel:'Mijn kompas per moment',items:ms.map(n=>({t:'kompas',q:`Moment ${n} · ${datumNL(S.momenten[n].datum)}`,v:S.momenten[n].a.kompas||[]}))},{titel:'Mijn titels en koersen',items:ms.map(n=>{const m=S.momenten[n];const t=m.a.titel;return {t:'text',q:`Moment ${n}`+(m.blend&&blend(m.blend)?` · ${blend(m.blend).n}`:''),v:[Array.isArray(t)?t[0]:t,goalOf(m)&&'Koers: '+goalOf(m)].filter(Boolean).join('\n')}})}];
   try{maakPDF('Mijn jaar '+S.jaar,secs,`mijn-jaar-${S.jaar}.pdf`,S.naam||'');toast('Je PDF wordt gedownload')}catch(e){console.error(e);toast('Downloaden lukte niet')}}}
 
+/* De papieren formulieren worden op de coachsite gemaakt uit dezelfde reflecties.js. */
+const PAPIER='https://kamieljacobs.github.io/coaching/reflectiekast/papier/';
 function papier(){setMenu('papier');document.documentElement.style.setProperty('--ac','#4b5563');
- const li=([id,n,k])=>`<li><a href="papier/reflecteren-${id}.pdf" download style="--c:${k}">${esc(n)}<small>PDF</small></a></li>`;
+ const li=([id,n,k])=>`<li><a href="${PAPIER}reflecteren-${id}.pdf" target="_blank" rel="noopener" style="--c:${k}">${esc(n)}<small>PDF</small></a></li>`;
  app.innerHTML=`<div class="paginakop"><div><h1>Op papier</h1><p class="sub">Liever met pen? Print hier de formulieren. Het zijn dezelfde vragen als op de site.</p></div></div>
  <h2 class="kop">Reflectiemomenten</h2><ul class="lijst">${li(['kern','Mijn kompas, keuzekaart en jaaroverzicht','#6b7280'])}</ul>
  <h2 class="kop">Thema’s</h2><ul class="lijst">${BLENDS.map(b=>li([b.id,b.n,b.k])).join('')}</ul>
  <h2 class="kop">Halfjaarreflectie en oudergesprek</h2><ul class="lijst">${li(['halfjaar','Halfjaarreflectie',HALFJAAR.k])}${li(['oudergesprek','Oudergesprek: voor jou en voor je ouders',OUDERGESPREK.k])}</ul>
- <p style="margin-top:18px"><a class="btn" href="papier/reflecteren-alles.pdf" download>Alles in één PDF</a></p>`}
+ <p style="margin-top:18px"><a class="btn" href="${PAPIER}reflecteren-alles.pdf" target="_blank" rel="noopener">Alles in één PDF</a></p>`}
 
 function bewaren(){setMenu('bewaren');document.documentElement.style.setProperty('--ac','#4b5563');
  const ms=MOM.filter(heeft);

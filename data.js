@@ -1,4 +1,4 @@
-/* Reflecteren · de vragen zelf staan in reflecties.js (gedeeld met de Reflectiekast op de coachsite).
+/* Reflecteren · de vragen zelf staan op de coachsite (kamieljacobs/coaching, reflectiekast/reflecties.js) en worden van daar geladen.
    Dit bestand bevat de beeldtaal en zet de gedeelde formulieren klaar voor de site. */
 /* ---------- beeldtaal: gevoelsgezichtjes en icoontjes ---------- */
 const GEVOELENS=[['blij','Blij'],['trots','Trots'],['rustig','Rustig'],['nieuwsgierig','Nieuwsgierig'],['oke','Oké'],['moe','Moe'],['verveeld','Verveeld'],['zenuwachtig','Zenuwachtig'],['gefrustreerd','Gefrustreerd'],['verdrietig','Verdrietig']];
