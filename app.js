@@ -32,12 +32,12 @@ let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('aa
 let uid=0;const nid=()=>'f'+(++uid);
 function get(ctx,k){return ctx.m.a[k]}
 function set(ctx,k,v){ctx.m.a[k]=v;save()}
-function ta(ctx,k,rows,ph,label){const id=nid();const el=document.createElement('textarea');el.id=id;el.rows=rows||2;if(ph)el.placeholder=ph;if(label)el.setAttribute('aria-label',label);el.value=get(ctx,k)||'';el.addEventListener('input',()=>set(ctx,k,el.value));return el}
+function ta(ctx,k,rows,ph,label){const id=nid();const el=document.createElement('textarea');el.id=id;el.rows=Math.max(1,Math.round(rows||2));if(ph)el.placeholder=ph;if(label)el.setAttribute('aria-label',label);el.value=get(ctx,k)||'';el.addEventListener('input',()=>set(ctx,k,el.value));return el}
 function qhtml(b){return b.q?`<span class="q">${md(b.q)}${b.hint?` <span class="hint">${md(b.hint)}</span>`:''}</span>`:(b.hint?`<span class="q"><span class="hint">${md(b.hint)}</span></span>`:'')}
 function wrap(html){const d=document.createElement('div');d.innerHTML=html;return d}
-const goalKey=(blocks,pre)=>{for(let i=0;i<blocks.length;i++){const b=blocks[i];if(b.goal)return [pre+i,b];if(b.t==='two')for(let j=0;j<b.c.length;j++)if(b.c[j].goal)return [pre+i+'.'+j,b.c[j]]}return [null,null]};
-function goalOf(m){if(!m)return '';const [k,b]=goalKey(KERN[m.kernNiv||1],'k'+(m.kernNiv||1)+'.');if(!k)return '';const v=m.a[k];
- if(b.t==='start')return (v&&v[0])||'';if(b.t==='table')return (v&&v[0]&&v[0][1])||'';return v||''}
+const goalKey=(blocks,pre)=>{for(let i=0;i<blocks.length;i++){const b=blocks[i];if(b.goal)return [b.id||pre+i,b];if(b.t==='two')for(let j=0;j<b.c.length;j++)if(b.c[j].goal)return [b.c[j].id||pre+i+'.'+j,b.c[j]]}return [null,null]};
+function goalOf(m){if(!m)return '';const [k,b]=goalKey(KERNNIV[m.kernNiv||1],'k'+(m.kernNiv||1)+'.');if(!k)return '';const v=m.a[k];
+ if(b.t==='start')return (v&&v[(b.goal||1)-1])||'';if(b.t==='table')return (v&&v[0]&&v[0][1])||'';return v||''}
 const vorigMoment=n=>{for(let i=n-1;i>=1;i--)if(heeft(i))return [i,S.momenten[i]];return [0,null]};
 
 const R={
@@ -52,8 +52,8 @@ const R={
  vorig:(b,ctx)=>{const g=goalOf(ctx.prev);if(!ctx.prev)return wrap(`<p class="info">Dit is je eerste reflectiemoment van dit jaar, of je eerdere momenten staan niet op dit apparaat.<span>Bij "vorige keer" kun je dan overslaan of opschrijven wat je nog weet.</span></p>`).firstChild;
    return wrap(`<p class="info"><b>Vorige keer (moment ${ctx.prevNr}) wilde je hierheen:</b> ${g?esc(g):'<i>je hebt toen geen koers ingevuld</i>'}</p>`).firstChild},
  start:(b,ctx,k)=>{const d=document.createElement('div');d.className='start';const v=get(ctx,k)||[];if(b.q)d.innerHTML=qhtml(b);
-   b.s.forEach((s,j)=>{const l=document.createElement('label');l.innerHTML=`<span>${md(s)}</span>`;const t=document.createElement('textarea');t.rows=b.n||2;t.value=v[j]||'';t.oninput=()=>{const a=(get(ctx,k)||[]).slice();a[j]=t.value;set(ctx,k,a)};l.append(t);d.append(l)});return d},
- open:(b,ctx,k)=>{const d=wrap(`<label>${qhtml(b)}</label>`);d.firstChild.append(ta(ctx,k,b.n||3,'',plain(b.q)));return d},
+   b.s.forEach((s,j)=>{const l=document.createElement('label');l.innerHTML=`<span>${md(s)}</span>`;const t=document.createElement('textarea');t.rows=Math.max(1,Math.round(b.n||2));t.value=v[j]||'';t.oninput=()=>{const a=(get(ctx,k)||[]).slice();a[j]=t.value;set(ctx,k,a)};l.append(t);d.append(l)});return d},
+ open:(b,ctx,k)=>{const d=wrap(`<label>${qhtml(b)}</label>`);d.firstChild.append(ta(ctx,k,b.box?8:(b.n||3),'',plain(b.q||'')));return d},
  next:(b,ctx,k)=>{const d=wrap(`<div class="next"><label><span class="q">${md(b.x)}</span></label></div>`);d.querySelector('label').append(ta(ctx,k,b.n||2,'',plain(b.x)));return d.firstChild},
  lines:(b,ctx,k)=>{const d=document.createElement('div');d.append(ta(ctx,k,b.n||12,'Lieve ik van over een jaar,','Brief aan mezelf'));return d},
  check:(b,ctx,k)=>{const v=get(ctx,k)||{sel:[],other:''};const nm=nid();const type=b.one?'radio':'checkbox';
@@ -61,7 +61,7 @@ const R={
    const fs=d.firstChild;fs.addEventListener('change',()=>{const sel=[...fs.querySelectorAll('input:checked')].map(x=>+x.value);set(ctx,k,{...(get(ctx,k)||{other:''}),sel})});
    if(b.other){const w=document.createElement('label');w.className='anders';const i=document.createElement('input');i.type='text';i.placeholder='Iets anders…';i.setAttribute('aria-label','Iets anders');i.value=v.other||'';i.oninput=()=>set(ctx,k,{...(get(ctx,k)||{sel:[]}),other:i.value});w.append(i);fs.append(w)}
    return fs},
- scale:(b,ctx,k)=>{const v=get(ctx,k)||{v:[],why:[]};const d=wrap(`<div>${qhtml(b)}<div class="schaal">${b.i.map((it,r)=>{const nm=nid();return `<div class="sr" role="radiogroup" aria-label="${esc(it)}"><span class="lab">${md(it)}</span><span class="cijfers">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${nm}" value="${n}" data-r="${r}" ${v.v[r]===n?'checked':''} aria-label="${n}"><span>${n}</span></label>`).join('')}</span>${b.why?`<input type="text" class="why" data-r="${r}" placeholder="${esc(b.why)}" aria-label="${esc(b.why)}: ${esc(it)}" value="${esc(v.why[r]||'')}">`:''}</div>`}).join('')}</div></div>`).firstChild;
+ scale:(b,ctx,k)=>{const wl=typeof b.why==='string'?b.why:(b.why?b.whyhead:'');const v=get(ctx,k)||{v:[],why:[]};const d=wrap(`<div>${qhtml(b)}<div class="schaal">${b.i.map((it,r)=>{const nm=nid();return `<div class="sr" role="radiogroup" aria-label="${esc(it)}"><span class="lab">${md(it)}</span><span class="cijfers">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${nm}" value="${n}" data-r="${r}" ${v.v[r]===n?'checked':''} aria-label="${n}"><span>${n}</span></label>`).join('')}</span>${wl?`<input type="text" class="why" data-r="${r}" placeholder="${esc(wl)}" aria-label="${esc(wl)}: ${esc(it)}" value="${esc(v.why[r]||'')}">`:''}</div>`}).join('')}</div></div>`).firstChild;
    d.addEventListener('change',e=>{if(e.target.type!=='radio')return;const c=structuredClone(get(ctx,k)||{v:[],why:[]});c.v[+e.target.dataset.r]=+e.target.value;set(ctx,k,c)});
    d.addEventListener('input',e=>{if(!e.target.classList.contains('why'))return;const c=structuredClone(get(ctx,k)||{v:[],why:[]});c.why[+e.target.dataset.r]=e.target.value;set(ctx,k,c)});return d},
  kompas:(b,ctx,k)=>{const v=get(ctx,k)||[];const d=wrap(`<div>${qhtml(b)}<details class="uitleg"><summary>Hoe werkt het kompas?</summary><p>${esc(KOMPASUITLEG)}</p><p><b>Voorbeeld:</b> zit je vol vragen over je challenge, maar durf je nog weinig nieuws te proberen? Dan geef je Nieuwsgierigheid een 5 en Lef een 2. Je vorm steekt dan ver uit bij Nieuwsgierigheid en blijft klein bij Lef.</p></details><div class="kompas"><div class="kpic" aria-hidden="true"></div><div class="schaal">${ARMEN.map((a,r)=>{const nm=nid();return `<div class="sr" role="radiogroup" aria-label="${esc(a[0])}"><span class="lab"><b>${iconSVG(ARMICON[r])}${esc(a[0])}</b><br><span class="hint">${esc(a[1])}</span></span><span class="cijfers">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${nm}" value="${n}" data-r="${r}" ${v[r]===n?'checked':''} aria-label="${n}"><span>${n}</span></label>`).join('')}</span></div>`}).join('')}</div></div></div>`).firstChild;
@@ -74,7 +74,8 @@ const R={
      for(let c=0;c<cols;c++){const t=document.createElement('textarea');t.rows=lab?2:2;const hc=b.h[c+(lab?1:0)];t.placeholder=lab?'':plain(hc);t.setAttribute('aria-label',plain(lab?r:hc)+(lab?'':` (rij ${ri+1})`));t.value=(v[ri]&&v[ri][c+(lab?1:0)])||'';
        t.oninput=()=>{const a=structuredClone(get(ctx,k)||[]);a[ri]=a[ri]||[];if(lab)a[ri][0]=plain(r);a[ri][c+(lab?1:0)]=t.value;set(ctx,k,a)};g.append(t)}});
    d.append(g);if(b.add){const bt=document.createElement('button');bt.type='button';bt.className='btn klein';bt.style.marginTop='8px';bt.textContent='+ Rij erbij';bt.onclick=()=>{const a=structuredClone(get(ctx,k)||[]);while(a.length<rows.length)a.push([]);a.push([]);set(ctx,k,a);const nw=R.table(b,ctx,k);d.replaceWith(nw);nw.querySelectorAll('textarea')[rows.length*cols]?.focus()};d.append(bt)}return d},
- two:(b,ctx,k)=>{const d=document.createElement('div');d.className='two';b.c.forEach((c,j)=>d.append(R[c.t](c,ctx,k+'.'+j)));return d},
+ two:(b,ctx,k)=>{const d=document.createElement('div');d.className='two';b.c.forEach((c,j)=>d.append(R[c.t](c,ctx,c.id||k+'.'+j)));return d},
+ svg:(b,ctx,k)=>R[b.f]({...b},ctx,k),
  words:(b,ctx,k)=>{const v=get(ctx,k)||{sel:[],extra:''};const d=wrap(`<fieldset style="border:0;padding:0;margin:0"><legend class="q" style="padding:0">${md(b.q)} <span class="hint">${md(b.hint||'')}</span></legend><div class="opts">${b.w.map((w,i)=>`<label class="opt"><input type="checkbox" value="${i}" ${v.sel.includes(i)?'checked':''}><span>${esc(w)}</span></label>`).join('')}</div></fieldset>`).firstChild;
    d.addEventListener('change',()=>set(ctx,k,{...(get(ctx,k)||{extra:''}),sel:[...d.querySelectorAll('input:checked')].map(x=>+x.value)}));
    const i=document.createElement('input');i.type='text';i.className='anders';i.placeholder='Zelf iets toevoegen…';i.setAttribute('aria-label','Zelf iets toevoegen');i.value=v.extra||'';i.oninput=()=>set(ctx,k,{...(get(ctx,k)||{sel:[]}),extra:i.value});d.append(i);return d},
@@ -149,9 +150,10 @@ function items(blocks,m,pre){const out=[];
   case 'continuum':{const x=v||[];(b.m||['']).forEach((mn,mi)=>out.push({t:'text',q:plain(b.q)+(mn?` (${mn})`:''),v:x[mi]!=null?`${b.s[x[mi]]} (op een lijn van ${b.a} naar ${b.b})`:''}));return}
   case 'venn':{const x=v||[];b.l.concat(['In de overlap']).forEach((l,i)=>out.push({t:'text',q:l,v:x[i]||''}));return}
   case 'draw':out.push({t:'image',q:b.weer?'Mijn weerbericht':'Mijn tekening',v:v||null});return;
-  case 'two':b.c.forEach((c,j)=>one(c,k+'.'+j));return}};
+  case 'two':b.c.forEach((c,j)=>one(c,c.id||k+'.'+j));return
+  case 'svg':one({...b,t:b.f},k);return}};
  blocks.forEach((b,i)=>one(b,b.id||pre+i));return out}
-function momentItems(n){const m=S.momenten[n];const secs=[{titel:`Mijn kompas · niveau ${NIV[m.kernNiv]}`,items:items(KERN[m.kernNiv],m,'k'+m.kernNiv+'.')}];
+function momentItems(n){const m=S.momenten[n];const secs=[{titel:`Mijn kompas · niveau ${NIV[m.kernNiv]}`,items:items(KERNNIV[m.kernNiv],m,'k'+m.kernNiv+'.')}];
  const bl=blend(m.blend);if(bl)secs.push({titel:`${bl.n} · niveau ${NIV[m.blendNiv]}`,kleur:bl.k,items:items(bl.niv[m.blendNiv],m,'b.'+bl.id+'.'+m.blendNiv+'.')});return secs}
 
 /* ---------- tekst voor LEO ---------- */
@@ -221,8 +223,8 @@ function home(){setMenu('home');document.documentElement.style.setProperty('--ac
  <nav class="stappen3" aria-label="Snel naar"><a href="#/m/${volgend}/kern"><i>1</i><b>Mijn kompas</b><span>Elke keer hetzelfde, zodat je ziet hoe je verandert.</span><em>Naar moment ${volgend} →</em></a><a href="#/themas"><i>2</i><b>Een thema naar keuze</b><span>Kies waar je inzicht in wilt krijgen, op jouw niveau.</span><em>Naar de thema’s →</em></a><a href="${laatst?`#/m/${laatst}/klaar`:'#/papier'}"><i>3</i><b>Downloaden</b><span>Als PDF of als tekst om in LEO te zetten.</span><em>${laatst?`Moment ${laatst} downloaden →`:'Of print op papier →'}</em></a></nav>
  <div class="naam"><label for="naam">Je naam</label><input type="text" id="naam" value="${esc(S.naam)}" placeholder="Komt alleen bovenaan je PDF" autocomplete="name"></div>
  <h2 class="kop">Kies je reflectiemoment</h2><div class="momenten">${MOM.map(n=>{const [c,t]=status(n);const m=S.momenten[n];return `<button class="mom ${c}" data-m="${n}"><span class="st">Moment</span><span class="nr">${n}</span><span class="tag">${t}</span>${m&&heeft(n)?`<span class="st">${datumNL(m.datum)}${m.blend&&blend(m.blend)?' · '+esc(blend(m.blend).n):''}</span>`:''}</button>`}).join('')}</div>
- <h2 class="kop">Halfjaarreflectie en oudergesprek</h2>${formKaarten()}
  <h2 class="kop">Of werk los aan een thema</h2>${themaKaarten(id=>'#/t/'+id)}
+ <h2 class="kop">Halfjaarreflectie en oudergesprek</h2>${formKaarten()}
  <p class="leeg" style="font-size:15px;margin-top:22px">Werk je op een ander apparaat of op een gedeelde laptop? Download aan het eind je PDF, en bewaar je jaar via <a href="#/bewaren">Bewaren</a>.</p>`;
  $('#naam').oninput=e=>{S.naam=e.target.value;save()};
  app.querySelectorAll('.mom').forEach(b=>b.onclick=()=>{const n=+b.dataset.m;const m=mom(n);save(1);location.hash=`#/m/${n}/${m.klaar?'klaar':m.blend?'thema':'kern'}`})}
@@ -235,7 +237,7 @@ function ctxFor(n){const [pn,pm]=vorigMoment(n);return {m:S.momenten[n],prev:pm,
 function kern(n){const m=mom(n);document.documentElement.style.setProperty('--ac','#4b5563');setMenu('');
  app.innerHTML=`${balk(n,'kern')}<div class="paginakop"><div><h1>Mijn kompas</h1><p class="sub">Reflectiemoment ${n} · <label>datum <input type="date" id="datum" value="${esc(m.datum)}" style="width:auto;padding:4px 8px"></label></p></div>${nivKnoppen(m.kernNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.kernNiv])} Kies het niveau dat bij je past.</p><div id="f"></div>
  <div class="onder"><a class="btn" href="#/">← Terug</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/kies">Verder: kies een thema →</a></div>`;
- $('#f').append(form(KERN[m.kernNiv],ctxFor(n),'k'+m.kernNiv+'.','#4b5563'));
+ $('#f').append(form(KERNNIV[m.kernNiv],ctxFor(n),'k'+m.kernNiv+'.','#4b5563'));
  wisKnop($('#f'),'Maak mijn kompas leeg','Alles wat je bij Mijn kompas van dit moment invulde, wordt gewist.',()=>{for(const k of Object.keys(m.a))if(!k.startsWith('b.'))delete m.a[k];m.klaar=false});
  $('#datum').onchange=e=>{m.datum=e.target.value;save()};
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.kernNiv=+b.dataset.n;save(1);kern(n)}}
@@ -319,9 +321,11 @@ function jaar(){setMenu('jaar');document.documentElement.style.setProperty('--ac
   try{maakPDF('Mijn jaar '+S.jaar,secs,`mijn-jaar-${S.jaar}.pdf`,S.naam||'');toast('Je PDF wordt gedownload')}catch(e){console.error(e);toast('Downloaden lukte niet')}}}
 
 function papier(){setMenu('papier');document.documentElement.style.setProperty('--ac','#4b5563');
- const f=[['kern','Mijn kompas, keuzekaart en jaaroverzicht','#6b7280'],['halfjaar','Halfjaarreflectie','#0e7490'],['oudergesprek','Oudergesprek: voor jou en voor je ouders','#a0522d']].concat(BLENDS.map((b,i)=>[b.id,`${i+1}. ${b.n}`,b.k]));
- app.innerHTML=`<div class="paginakop"><div><h1>Op papier</h1><p class="sub">Liever met pen? Print hier de formulieren. Elk formulier bestaat in drie niveaus.</p></div></div>
- <ul class="lijst">${f.map(([id,n,k])=>`<li><a href="papier/reflecteren-${id}.pdf" download style="--c:${k}">${esc(n)}<small>PDF</small></a></li>`).join('')}</ul>
+ const li=([id,n,k])=>`<li><a href="papier/reflecteren-${id}.pdf" download style="--c:${k}">${esc(n)}<small>PDF</small></a></li>`;
+ app.innerHTML=`<div class="paginakop"><div><h1>Op papier</h1><p class="sub">Liever met pen? Print hier de formulieren. Het zijn dezelfde vragen als op de site.</p></div></div>
+ <h2 class="kop">Reflectiemomenten</h2><ul class="lijst">${li(['kern','Mijn kompas, keuzekaart en jaaroverzicht','#6b7280'])}</ul>
+ <h2 class="kop">Thema’s</h2><ul class="lijst">${BLENDS.map(b=>li([b.id,b.n,b.k])).join('')}</ul>
+ <h2 class="kop">Halfjaarreflectie en oudergesprek</h2><ul class="lijst">${li(['halfjaar','Halfjaarreflectie',HALFJAAR.k])}${li(['oudergesprek','Oudergesprek: voor jou en voor je ouders',OUDERGESPREK.k])}</ul>
  <p style="margin-top:18px"><a class="btn" href="papier/reflecteren-alles.pdf" download>Alles in één PDF</a></p>`}
 
 function bewaren(){setMenu('bewaren');document.documentElement.style.setProperty('--ac','#4b5563');

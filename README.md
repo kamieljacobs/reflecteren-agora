@@ -10,9 +10,10 @@ Alles blijft in de browser van de leerling (localStorage). Er is geen server, ge
 
 ## Bestanden
 
-- `data.js`: alle vragen (kern en zeven thema's). Dezelfde vragen als de papieren formulieren in de Reflectiekast op de coachsite (kamieljacobs.github.io/coaching/reflectiekast/). Pas ze op beide plekken aan.
+- `reflecties.js`: **alle vragen** (Mijn kompas, de zeven thema's, de halfjaarreflectie en het oudergesprek). Dit bestand staat precies zo ook in de coachsite (`kamieljacobs/coaching`, map `reflectiekast/`), waar de Reflectiekast er de papieren formulieren en coachkaarten mee maakt. Pas vragen alleen hier aan en kopieer het bestand naar de andere repository, zodat de twee sites gelijk blijven.
+- `data.js`: de beeldtaal (gevoelsgezichtjes, icoontjes) en het klaarzetten van de formulieren voor de site.
 - `app.js`: invullen, bewaren, PDF (met jsPDF in `vendor/`), tekst voor LEO, jaaroverzicht.
-- `papier/`: de formulieren om te printen, zonder coachkaarten.
+- `papier/`: de formulieren om te printen, zonder coachkaarten, gemaakt vanuit de Reflectiekast.
 
 ## Licentie
 
