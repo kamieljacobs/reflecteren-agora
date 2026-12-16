@@ -193,3 +193,5 @@ canvas.vel{width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-rad
 .kpic{position:sticky;top:10px}
 @media(max-width:760px){.kompas{grid-template-columns:1fr}.kpic{position:static;max-width:320px;margin:0 auto;width:100%}}
 main:focus,main:focus-visible{outline:none}
+.sectie{font-size:21px;margin:10px 0 -6px;padding-bottom:8px;border-bottom:2px solid var(--ac)}
+.form .sectie:first-child{margin-top:0}

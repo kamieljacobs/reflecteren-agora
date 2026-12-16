@@ -150,3 +150,53 @@ const BLENDS=[
  {t:'lines',n:14},
  {t:'open',q:'Welke vraag moet ik mezelf over een jaar stellen?',n:2}]}}
 ];
+
+/* ---------- halfjaarreflectie en oudergesprek ---------- */
+const HALF1=[
+ {t:'intro',x:'Neem hier echt de tijd voor. Je hebt een halfjaar vol ervaringen achter de rug. Het gaat niet om snelle of perfecte antwoorden, maar om eerlijk terugkijken. Denk aan concrete momenten en leg uit waarom iets voor jou belangrijk is.'},
+ {t:'kop',x:'1 · Eerst: alle feedback verzamelen'},
+ {t:'table',q:'Pak alle feedbackformulieren van je marktkraam erbij.',hint:'Schrijf *alle* tops, tips en kwaliteiten over. Noteer bij elke kwaliteit wanneer de bezoeker die zag. Meer feedback? Ga verder op een apart blad.',h:['Tops: wat ging goed?','Tips: probeer dit eens','Kwaliteit, en wanneer gezien?'],r:5,rh:11,add:1},
+ {t:'open',q:'1. Wat valt je op als je alle feedback naast elkaar ziet?',hint:'Zie je iets dat vaker terugkomt, je verrast of dat je niet herkent?',n:2},
+ {t:'kop',x:'2 · Terugkijken op mijn afgelopen halfjaar'},
+ {t:'open',q:'2. Waar heb je aan gewerkt en wat was voor jou het belangrijkst?',hint:'Noem een challenge of ervaring en vertel waarom die belangrijk was.',n:2},
+ {t:'open',q:'3. Waar ben je trots op en wat heb je daardoor geleerd?',hint:'Beschrijf iets concreets dat je nu beter kunt, weet of durft.',n:2},
+ {t:'open',q:'4. Wat was moeilijk? Hoe heb je dat aangepakt en wat zou je nu anders doen?',n:2}];
+const HALF2=[
+ {t:'kop',x:'3 · Mijn tussenpresentatie en de feedback'},
+ {t:'open',q:'5. Welk gesprek of welke vraag bij je marktkraam is je bijgebleven? Waarom?',n:2},
+ {t:'open',q:'6. Welke top of tip raakt jou het meest?',hint:'Schrijf op waarom en wat je ermee wilt doen.',n:2},
+ {t:'open',q:'7. Welke kwaliteit zag iemand bij jou? Herken je die bij jezelf?',hint:'Noem ook een ander moment waarop je die kwaliteit liet zien.',n:2},
+ {t:'kop',x:'4 · Wat zegt dit over mijn ontwikkeling?'},
+ {t:'start',q:'8. Wat heb je het afgelopen halfjaar over jezelf ontdekt?',s:['Hoe ik leer:','Hoe ik samenwerk:','Hoe ik met tegenslagen omga:'],n:1},
+ {t:'open',q:'9. Wat wil je vasthouden en wat wil je juist veranderen?',hint:'Gebruik daarbij je ervaringen én de feedback.',n:2},
+ {t:'kop',x:'5 · Vooruitkijken en voorbereiden op mijn coachgesprek'},
+ {t:'open',q:'10. Wat wil je het komende halfjaar ontdekken, maken of beter leren? Waarom?',n:2},
+ {t:'open',q:'11. Wat wordt je eerste concrete stap, wanneer zet je die en wie kan helpen?',n:2},
+ {t:'tip',x:'*Neem je reflectie én alle feedback mee naar je coachgesprek.* Bespreek samen: waar ben ik in gegroeid? Wat heb ik over mezelf ontdekt? Welke stap ga ik nu zetten?'}];
+const OUDER=[
+ {t:'intro',x:'Met dit formulier bereid je het gesprek met je ouders en je coach voor. Neem het mee naar het gesprek.'},
+ {t:'kop',x:'1 · Dit wil ik laten zien'},
+ {t:'table',q:'Drie dingen waar ik trots op ben',hint:'Bijvoorbeeld in LEO, een product, een foto of een presentatie.',h:['Waar ben ik trots op?','Waar is het te zien?'],r:3,rh:10},
+ {t:'kop',x:'2 · Hoe gaat het met mij?'},
+ {t:'laatstekompas',q:'Mijn kompas',hint:'Neem je laatste kompas mee, of zet nu op elke arm een stip en verbind ze.'},
+ {t:'two',c:[{t:'open',q:'Dit gaat goed',n:2},{t:'open',q:'Hier loop ik tegenaan',n:2}]},
+ {t:'kop',x:'3 · Vooruitkijken'},
+ {t:'open',q:'Waar wil ik de komende tijd in groeien, en wat is mijn plan?',n:2},
+ {t:'two',c:[{t:'open',q:'Hier kunnen mijn ouders mij bij helpen',n:2},{t:'open',q:'Hier kan mijn coach mij bij helpen',n:2}]},
+ {t:'open',q:'Dit wil ik zelf vragen of bespreken',n:1},
+ {t:'kop',x:'4 · Afspraken (tijdens het gesprek)'},
+ {t:'table',h:['Wie?','Wat?','Wanneer?'],w:[30,null,34],r:3,rh:9}];
+const OUDERS=[
+ {t:'intro',x:'Fijn dat u meedenkt. Met dit formulier kunt u het gesprek met uw kind en de coach voorbereiden. Neem het mee naar het gesprek; u hoeft niet alles in te vullen.'},
+ {t:'open',q:'Waar bent u trots op bij uw kind?',n:3},
+ {t:'open',q:'Wat ziet u thuis: waar heeft uw kind plezier in, en waar loopt het tegenaan?',n:3},
+ {t:'open',q:'Hoe praat uw kind thuis over school en over de challenges?',n:3},
+ {t:'open',q:'Welke vragen of zorgen wilt u bespreken?',n:3},
+ {t:'open',q:'Hoe kunt u uw kind thuis helpen, en wat heeft u daarvoor nodig?',n:3},
+ {t:'kop',x:'Afspraken (tijdens het gesprek)'},
+ {t:'table',h:['Wie?','Wat?','Wanneer?'],w:[30,null,34],r:3,rh:9}];
+const FORMS=[
+ {id:'half',n:'Halfjaarreflectie',k:'#0e7490',sub:'Na je tussenpresentatie: alle feedback van je marktkraam verzamelen, terugkijken op je halfjaar en vooruitkijken naar je coachgesprek.',keren:['Eerste halfjaar','Tweede halfjaar'],b:HALF1.concat(HALF2)},
+ {id:'ouder',n:'Oudergesprek voorbereiden',k:'#a0522d',sub:'Bereid het gesprek met je ouders en je coach voor: waar ben je trots op, hoe gaat het en waar wil je heen?',keren:['Gesprek 1','Gesprek 2'],b:OUDER},
+ {id:'ouders',n:'Voor ouders',k:'#7c5b3a',sub:'Een kort formulier voor je ouders, om het oudergesprek samen voor te bereiden.',keren:['Gesprek 1','Gesprek 2'],b:OUDERS}
+];
