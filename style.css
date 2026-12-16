@@ -195,3 +195,16 @@ canvas.vel{width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-rad
 main:focus,main:focus-visible{outline:none}
 .sectie{font-size:21px;margin:10px 0 -6px;padding-bottom:8px;border-bottom:2px solid var(--ac)}
 .form .sectie:first-child{margin-top:0}
+.ico{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.3em;flex:none}
+.gevoelen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.gevoelen{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gv{position:relative}
+.gv input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.gv span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px;text-align:center}
+.gv .face{width:48px;height:48px}
+.gv b{font-weight:400}
+.gv input:checked+span{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg))}
+.gv input:checked+span b{font-weight:700}
+.gv input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.wis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:15px}
+.form>.wis{border-top:1px solid var(--line);padding-top:16px}

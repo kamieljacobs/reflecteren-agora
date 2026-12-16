@@ -2,8 +2,8 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
-const plain=s=>String(s??'').replace(/\*(.+?)\*/g,'$1');
+const md=s=>iconen(esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>'));
+const plain=s=>zonderIconen(s).replace(/\*(.+?)\*/g,'$1');
 const dots=n=>`<span class="dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
 const app=$('#app');
 const blend=id=>BLENDS.find(b=>b.id===id);
@@ -41,6 +41,10 @@ function goalOf(m){if(!m)return '';const [k,b]=goalKey(KERN[m.kernNiv||1],'k'+(m
 const vorigMoment=n=>{for(let i=n-1;i>=1;i--)if(heeft(i))return [i,S.momenten[i]];return [0,null]};
 
 const R={
+ gevoel:(b,ctx,k)=>{const v=get(ctx,k)||{sel:[],other:'',why:''};const d=wrap(`<fieldset style="border:0;padding:0;margin:0"><legend class="q" style="padding:0">${md(b.q)} <span class="hint">Kies er één of meer.</span></legend><div class="gevoelen">${GEVOELENS.map(([id,w],i)=>`<label class="gv"><input type="checkbox" value="${i}" ${v.sel.includes(i)?'checked':''}><span>${faceSVG(id)}<b>${esc(w)}</b></span></label>`).join('')}</div></fieldset>`).firstChild;
+   d.addEventListener('change',()=>set(ctx,k,{...(get(ctx,k)||{}),sel:[...d.querySelectorAll('.gevoelen input:checked')].map(x=>+x.value)}));
+   const o=document.createElement('input');o.type='text';o.className='anders';o.placeholder='Een ander woord voor mijn gevoel…';o.setAttribute('aria-label','Een ander woord voor mijn gevoel');o.value=v.other||'';o.oninput=()=>set(ctx,k,{...(get(ctx,k)||{sel:[]}),other:o.value});d.append(o);
+   if(b.why){const l=document.createElement('label');l.style.cssText='display:flex;flex-direction:column;gap:6px;margin-top:12px';l.innerHTML=`<span style="font-weight:600">${md(b.why)}</span>`;const t=document.createElement('textarea');t.rows=1;t.value=v.why||'';t.oninput=()=>set(ctx,k,{...(get(ctx,k)||{sel:[]}),why:t.value});l.append(t);d.append(l)}return d},
  kop:(b)=>wrap(`<h2 class="sectie">${md(b.x)}</h2>`).firstChild,
  laatstekompas:(b,ctx,k)=>{const [n,m]=laatsteKompas();if(!filled(get(ctx,k))&&m)set(ctx,k,(m.a.kompas||[]).slice());const el=R.kompas(b,{...ctx,prev:null},k);if(m){const p=document.createElement('p');p.className='hint';p.style.margin='6px 0 0';p.textContent=`Overgenomen van je kompas bij moment ${n}. Je kunt het hier aanpassen.`;el.append(p)}return el},
  intro:(b)=>wrap(`<p class="intro">${md(b.x)}</p>`).firstChild,
@@ -60,7 +64,7 @@ const R={
  scale:(b,ctx,k)=>{const v=get(ctx,k)||{v:[],why:[]};const d=wrap(`<div>${qhtml(b)}<div class="schaal">${b.i.map((it,r)=>{const nm=nid();return `<div class="sr" role="radiogroup" aria-label="${esc(it)}"><span class="lab">${md(it)}</span><span class="cijfers">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${nm}" value="${n}" data-r="${r}" ${v.v[r]===n?'checked':''} aria-label="${n}"><span>${n}</span></label>`).join('')}</span>${b.why?`<input type="text" class="why" data-r="${r}" placeholder="${esc(b.why)}" aria-label="${esc(b.why)}: ${esc(it)}" value="${esc(v.why[r]||'')}">`:''}</div>`}).join('')}</div></div>`).firstChild;
    d.addEventListener('change',e=>{if(e.target.type!=='radio')return;const c=structuredClone(get(ctx,k)||{v:[],why:[]});c.v[+e.target.dataset.r]=+e.target.value;set(ctx,k,c)});
    d.addEventListener('input',e=>{if(!e.target.classList.contains('why'))return;const c=structuredClone(get(ctx,k)||{v:[],why:[]});c.why[+e.target.dataset.r]=e.target.value;set(ctx,k,c)});return d},
- kompas:(b,ctx,k)=>{const v=get(ctx,k)||[];const d=wrap(`<div>${qhtml(b)}<div class="kompas"><div class="kpic" aria-hidden="true"></div><div class="schaal">${ARMEN.map((a,r)=>{const nm=nid();return `<div class="sr" role="radiogroup" aria-label="${esc(a[0])}"><span class="lab"><b>${esc(a[0])}</b><br><span class="hint">${esc(a[1])}</span></span><span class="cijfers">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${nm}" value="${n}" data-r="${r}" ${v[r]===n?'checked':''} aria-label="${n}"><span>${n}</span></label>`).join('')}</span></div>`}).join('')}</div></div></div>`).firstChild;
+ kompas:(b,ctx,k)=>{const v=get(ctx,k)||[];const d=wrap(`<div>${qhtml(b)}<div class="kompas"><div class="kpic" aria-hidden="true"></div><div class="schaal">${ARMEN.map((a,r)=>{const nm=nid();return `<div class="sr" role="radiogroup" aria-label="${esc(a[0])}"><span class="lab"><b>${iconSVG(ARMICON[r])}${esc(a[0])}</b><br><span class="hint">${esc(a[1])}</span></span><span class="cijfers">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${nm}" value="${n}" data-r="${r}" ${v[r]===n?'checked':''} aria-label="${n}"><span>${n}</span></label>`).join('')}</span></div>`}).join('')}</div></div></div>`).firstChild;
    const pic=d.querySelector('.kpic');const draw=()=>{const prev=ctx.prev&&ctx.prev.a.kompas;pic.innerHTML=kompasSVG([{v:get(ctx,k)||[],c:'var(--ac)'}].concat(prev&&filled(prev)?[{v:prev,c:'#9aa1aa',dash:1}]:[]),true)+(prev&&filled(prev)?`<p class="hint" style="text-align:center;margin:4px 0 0">Grijze stippellijn: moment ${ctx.prevNr}</p>`:'')};draw();
    d.addEventListener('change',e=>{if(e.target.type!=='radio')return;const c=(get(ctx,k)||[]).slice();c[+e.target.dataset.r]=+e.target.value;set(ctx,k,c);draw()});return d},
  table:(b,ctx,k)=>{const v=get(ctx,k)||[];const rows=b.rows||Array.from({length:Math.max(b.r||3,b.add?v.length:0)},()=>'');const lab=!!b.rows;const cols=b.h.length-(lab?1:0);
@@ -130,6 +134,7 @@ function items(blocks,m,pre){const out=[];
  const one=(b,k)=>{const v=m.a[k];switch(b.t){
   case 'intro':case 'tip':case 'vorig':return;
   case 'kop':out.push({t:'kop',q:plain(b.x)});return;
+  case 'gevoel':{const x=v||{sel:[]};const l=(x.sel||[]).map(i=>GEVOELENS[i][1]);if(x.other)l.push(x.other);out.push({t:'list',q:plain(b.q),v:l});if(b.why)out.push({t:'text',q:plain(b.why),v:x.why||''});return}
   case 'laatstekompas':out.push({t:'kompas',q:plain(b.q),v:v||[]});return;
   case 'start':if(b.q)out.push({t:'kop2',q:plain(b.q)});b.s.forEach((s,j)=>out.push({t:'text',q:plain(s),v:(v||[])[j]||''}));return;
   case 'open':out.push({t:'text',q:plain(b.q),v:v||''});return;
@@ -228,6 +233,7 @@ function kern(n){const m=mom(n);document.documentElement.style.setProperty('--ac
  app.innerHTML=`${balk(n,'kern')}<div class="paginakop"><div><h1>Mijn kompas</h1><p class="sub">Reflectiemoment ${n} · <label>datum <input type="date" id="datum" value="${esc(m.datum)}" style="width:auto;padding:4px 8px"></label></p></div>${nivKnoppen(m.kernNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.kernNiv])} Kies het niveau dat bij je past.</p><div id="f"></div>
  <div class="onder"><a class="btn" href="#/">← Terug</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/kies">Verder: kies een thema →</a></div>`;
  $('#f').append(form(KERN[m.kernNiv],ctxFor(n),'k'+m.kernNiv+'.','#4b5563'));
+ wisKnop($('#f'),'Maak mijn kompas leeg','Alles wat je bij Mijn kompas van dit moment invulde, wordt gewist.',()=>{for(const k of Object.keys(m.a))if(!k.startsWith('b.'))delete m.a[k];m.klaar=false});
  $('#datum').onchange=e=>{m.datum=e.target.value;save()};
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.kernNiv=+b.dataset.n;save(1);kern(n)}}
 
@@ -246,6 +252,7 @@ function blendScherm(n){const m=mom(n);const bl=blend(m.blend);if(!bl){location.
  app.innerHTML=`${balk(n,'blend')}<div class="paginakop"><div><h1>${esc(bl.n)}</h1><p class="sub">Reflectiemoment ${n} · inzicht in ${esc(bl.kiesals.replace(/\.$/,''))}</p></div>${nivKnoppen(m.blendNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.blendNiv])}</p><div id="f"></div>
  <div class="onder"><a class="btn" href="#/m/${n}/kies">← Ander thema</a><span class="bewaard" id="bewaard"></span><a class="btn hoofd" href="#/m/${n}/klaar" id="klaarbtn">Klaar: downloaden →</a></div>`;
  $('#f').append(form(bl.niv[m.blendNiv],ctxFor(n),'b.'+bl.id+'.'+m.blendNiv+'.',bl.k));
+ wisKnop($('#f'),'Maak dit thema leeg','Alles wat je bij dit thema invulde, wordt gewist.',()=>{for(const k of Object.keys(m.a))if(k.startsWith('b.'+bl.id+'.'))delete m.a[k];m.klaar=false});
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.blendNiv=+b.dataset.n;save(1);blendScherm(n)}}
 
 function klaar(n){const m=mom(n);const bl=blend(m.blend);m.klaar=true;save(1);setMenu('');document.documentElement.style.setProperty('--ac',bl?bl.k:'#4b5563');
@@ -255,9 +262,13 @@ function klaar(n){const m=mom(n);const bl=blend(m.blend);m.klaar=true;save(1);se
  <ol><li><b>PDF:</b> download het bestand en voeg het toe in LEO.</li><li><b>Tekst:</b> kopieer je antwoorden en plak ze in een tekstveld in LEO.</li></ol>
  ${filled(k)?`<div><h2>Jouw kompas</h2>${kompasSVG([{v:k,c:'var(--ac)'}],true)}</div>`:''}
  <p class="leeg" style="font-size:15px;margin:0">Werk je op een gedeelde laptop? Download dan ook je jaar via <a href="#/bewaren">Bewaren</a>, zodat je het de volgende keer terug kunt zetten.</p></div>
- <div class="onder"><a class="btn" href="#/m/${n}/thema">← Terug naar je thema</a><a class="btn" href="#/jaar">Bekijk mijn jaar →</a></div>`;
+ <div class="onder"><a class="btn" href="#/m/${n}/thema">← Terug naar je thema</a><a class="btn" href="#/jaar">Bekijk mijn jaar →</a></div><div id="wisrij" style="margin-top:22px"></div>`;
+ wisKnop($('#wisrij'),'Wis dit moment','Moment '+n+' wordt helemaal gewist. Heb je je PDF al gedownload?',()=>{delete S.momenten[n];location.hash='#/'});
  $('#pdf').onclick=()=>{try{momentPDF(n);toast('Je PDF wordt gedownload')}catch(e){console.error(e);toast('Downloaden lukte niet. Probeer "Kopieer als tekst".')}};
  $('#kopieer').onclick=()=>kopieer(alsTekst(n))}
+function wisKnop(waar,label,vraag,doe){const w=document.createElement('span');w.className='wis';const b=document.createElement('button');b.type='button';b.className='btn klein gevaar';b.textContent=label;w.append(b);
+ b.onclick=()=>{w.innerHTML=`<span>${esc(vraag)}</span> <button type="button" class="btn klein gevaar" data-ja>Ja, maak leeg</button> <button type="button" class="btn klein" data-nee>Nee</button>`;w.querySelector('[data-nee]').onclick=()=>{w.replaceWith(wisKnop(waar,label,vraag,doe))};w.querySelector('[data-ja]').onclick=()=>{doe();save(1);toast('Leeggemaakt');route()};w.querySelector('[data-ja]').focus()};
+ if(waar)waar.append(w);return w}
 function kopieer(t){const ok=()=>toast('Gekopieerd. Plak het in LEO.');
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>fallback());else fallback();
  function fallback(){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;left:-9999px';document.body.append(x);x.select();try{document.execCommand('copy');ok()}catch(e){toast('Kopiëren lukte niet')}x.remove()}}
@@ -271,6 +282,7 @@ function themaLos(id){const bl=blend(id);if(!bl){location.hash='#/themas';return
  app.innerHTML=`<p style="margin:6px 0 14px"><a href="#/themas">← Alle thema’s</a></p><div class="paginakop"><div><h1>${esc(bl.n)}</h1><p class="sub">Inzicht in ${esc(bl.kiesals.replace(/\.$/,''))} · <label>datum <input type="date" id="datum" value="${esc(m.datum)}" style="width:auto;padding:4px 8px"></label></p></div>${nivKnoppen(m.blendNiv)}</div><p class="nivuitleg">${esc(NIVKORT[m.blendNiv])}</p><div id="f"></div>
  <div class="onder"><span class="bewaard" id="bewaard"></span><div class="rij"><button class="btn" id="kopieer">Kopieer als tekst</button><button class="btn hoofd" id="pdf">Download als PDF</button></div></div>`;
  $('#f').append(form(bl.niv[m.blendNiv],{m,prev:null,prevNr:0},'b.'+bl.id+'.'+m.blendNiv+'.',bl.k));
+ wisKnop($('#f'),'Maak leeg','Alles wat je bij dit thema invulde, wordt gewist.',()=>{delete S.thema[id]});
  $('#datum').onchange=e=>{m.datum=e.target.value;save()};
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.blendNiv=+b.dataset.n;save(1);themaLos(id)};
  const secs=()=>[{titel:`${bl.n} · niveau ${NIV[m.blendNiv]}`,kleur:bl.k,items:items(bl.niv[m.blendNiv],m,'b.'+bl.id+'.'+m.blendNiv+'.')}];
@@ -284,6 +296,7 @@ function extraScherm(id,kn){const f=FORMS.find(x=>x.id===id);if(!f){location.has
  app.innerHTML=`<p style="margin:6px 0 14px"><a href="#/">← Start</a></p><div class="paginakop"><div><h1>${esc(f.n)}</h1><p class="sub">${esc(f.sub)} · <label>datum <input type="date" id="datum" value="${esc(m.datum)}" style="width:auto;padding:4px 8px"></label></p></div><div class="niv" role="group" aria-label="Welke keer">${f.keren.map((k,i)=>`<button data-k="${i+1}" aria-pressed="${i+1===kn}">${esc(k)}</button>`).join('')}</div></div><div id="f" style="margin-top:14px"></div>
  <div class="onder"><span class="bewaard" id="bewaard"></span><div class="rij"><button class="btn" id="kopieer">Kopieer als tekst</button><button class="btn hoofd" id="pdf">Download als PDF</button></div></div>`;
  $('#f').append(form(f.b,{m,prev:null,prevNr:0},'x.'+id+'.',f.k));
+ wisKnop($('#f'),'Maak leeg','Alles wat je hier invulde, wordt gewist.',()=>{delete S.extra[key]});
  $('#datum').onchange=e=>{m.datum=e.target.value;save()};
  app.querySelector('.niv').onclick=e=>{const b=e.target.closest('button');if(!b)return;location.hash=`#/x/${id}/${b.dataset.k}`};
  const titel=`${f.n} · ${f.keren[kn-1]}`;const secs=()=>[{titel,kleur:f.k,items:items(f.b,m,'x.'+id+'.')}];

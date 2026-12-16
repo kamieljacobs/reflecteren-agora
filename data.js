@@ -2,6 +2,46 @@
    Dezelfde vragen als de papieren formulieren in de Reflectiekast (kamieljacobs.github.io/coaching).
    Blokken: intro, tip, start, open, check, scale, table, two, words, stairs, continuum, venn, next, lines, draw, kompas, vorig */
 
+/* ---------- beeldtaal: gevoelsgezichtjes en icoontjes ---------- */
+const GEVOELENS=[['blij','Blij'],['trots','Trots'],['rustig','Rustig'],['nieuwsgierig','Nieuwsgierig'],['oke','Oké'],['moe','Moe'],['verveeld','Verveeld'],['zenuwachtig','Zenuwachtig'],['gefrustreerd','Gefrustreerd'],['verdrietig','Verdrietig']];
+function faceSVG(id){const K='#1d2025';const pos={blij:1,trots:1,rustig:1,nieuwsgierig:1};const neu={oke:1};const low={moe:1,verveeld:1};
+ const fill=pos[id]?'#fde68a':neu[id]?'#e5e7eb':low[id]?'#c7d2fe':'#fecaca';
+ const st=`fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
+ const eye=(x)=>`<circle cx="${x}" cy="17" r="2" fill="${K}"/>`;const eyes=eye(14)+eye(26);
+ const closed=`<path d="M11 17 q3 -3 6 0 M23 17 q3 -3 6 0" ${st}/>`;const half=`<path d="M11 17 h6 M23 17 h6" ${st}/><path d="M11.5 15.5 q2.5 -1 5 0 M23.5 15.5 q2.5 -1 5 0" ${st} stroke-width="1.2"/>`;
+ const m={
+  blij:eyes+`<path d="M12 24 q8 8 16 0" ${st}/>`,
+  trots:closed+`<path d="M12 24 q8 7 16 0" ${st}/><path d="M33 4 l1.3 2.7 2.9 .4 -2.1 2 .5 2.9 -2.6 -1.4 -2.6 1.4 .5 -2.9 -2.1 -2 2.9 -.4z" fill="#f59e0b"/>`,
+  rustig:`<path d="M11 16 q3 3 6 0 M23 16 q3 3 6 0" ${st}/><path d="M15 25 q5 3 10 0" ${st}/>`,
+  nieuwsgierig:eyes+`<path d="M10 12 q4 -3 7 -1" ${st}/><circle cx="20" cy="26" r="2.6" ${st}/><path d="M32 6 q3 -3 5 0 q1 2 -2 3.5 v1.5" ${st} stroke-width="1.6"/><circle cx="35" cy="13.8" r=".9" fill="${K}"/>`,
+  oke:eyes+`<path d="M13 26 h14" ${st}/>`,
+  moe:half+`<path d="M15 27 q5 -2 10 0" ${st}/><text x="29" y="10" font-size="8" font-weight="700" fill="${K}" font-family="sans-serif">z</text><text x="34" y="5" font-size="6" font-weight="700" fill="${K}" font-family="sans-serif">z</text>`,
+  verveeld:`<path d="M11 17 h6 M23 17 h6" ${st}/><path d="M14 27 l12 -2" ${st}/>`,
+  zenuwachtig:eyes+`<path d="M12 26 q2 -2 4 0 q2 2 4 0 q2 -2 4 0 q2 2 4 0" ${st}/><path d="M32 9 q2 3 0 5 q-2 -2 0 -5z" fill="#60a5fa"/>`,
+  gefrustreerd:eyes+`<path d="M10 12 l6 3 M30 12 l-6 3" ${st}/><path d="M13 28 q7 -6 14 0" ${st}/>`,
+  verdrietig:eyes+`<path d="M13 28 q7 -6 14 0" ${st}/><path d="M27 20 q2 3 0 5 q-2 -2 0 -5z" fill="#60a5fa"/>`};
+ return `<svg viewBox="0 0 40 40" aria-hidden="true" class="face"><circle cx="20" cy="20" r="17" fill="${fill}" stroke="${K}" stroke-width="1.6"/>${m[id]||eyes}</svg>`}
+const ICON={
+ terugblik:'<path d="M5 12a7 7 0 1 0 2-5" /><path d="M5 4v4h4"/><path d="M12 8v4l3 2"/>',
+ challenge:'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
+ trots:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',
+ motivatie:'<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+ leren:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ samen:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5M11 20c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5"/>',
+ koers:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ coach:'<path d="M4 5h16v10H9l-5 4z"/>',
+ gevoel:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M9 10h.01M15 10h.01"/>',
+ nieuwsgierigheid:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+ eigenkoers:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ groei:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/>',
+ verbinding:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ energie:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M6 10v4M9.5 10v4M13 10v4"/>',
+ lef:'<path d="M12 3c3 2 5 6 4 11l-4 3-4-3c-1-5 1-9 4-11z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M8 14l-3 3 4 1M16 14l3 3-4 1"/>'};
+const ARMICON=['nieuwsgierigheid','eigenkoers','groei','verbinding','energie','lef'];
+const iconSVG=n=>ICON[n]?`<svg viewBox="0 0 24 24" class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`:'';
+const iconen=s=>s.replace(/\[i:([a-z]+)\]\s?/g,(_,n)=>iconSVG(n));
+const zonderIconen=s=>String(s??'').replace(/\[i:[a-z]+\]\s?/g,'');
+
 const NIV=['','Start','Verdieping','Expert'];
 const NIVKIES=['','je kort en overzichtelijk wilt werken: kiezen, cijfers geven en zinnen afmaken.','je graag wat schrijft en je antwoorden met voorbeelden uitlegt.','je graag dieper nadenkt en zelf verbanden zoekt.'];
 const NIVKORT=['','Kiezen, cijfers geven en zinnen afmaken.','Cijfers met een voorbeeld en open vragen met hulpvragen.','Dieper nadenken, verbanden leggen en een eigen plan maken.'];
@@ -14,14 +54,15 @@ const KOMPASHINT='Geef elke arm een cijfer van 1 (bijna niet) tot 5 (helemaal).'
 /* ---------- vaste kern: mijn kompas ---------- */
 const KERN={
  1:[{t:'intro',x:'Dit deel vul je *elke keer* in. Zo zie je hoe jij verandert door het jaar.'},
-  {t:'start',id:'titel',s:['*Terugblik:* als deze periode een titel had, dan was het…'],n:1},
-  {t:'start',s:['*Challenges:* hier werkte ik aan…','*Trots:* hier ben ik trots op…','*Motivatie:* dit gaf me energie…','*Leren:* dit heb ik geleerd…','*Samen:* iemand die mij hielp, of die ik hielp…'],n:1},
+  {t:'start',id:'titel',s:['[i:terugblik] *Terugblik:* als deze periode een titel had, dan was het…'],n:1},
+  {t:'gevoel',q:'[i:gevoel] Hoe voelde ik me deze periode?',why:'Dat kwam doordat…'},
+  {t:'start',s:['[i:challenge] *Challenges:* hier werkte ik aan…','[i:trots] *Trots:* hier ben ik trots op…','[i:motivatie] *Motivatie:* dit gaf me energie…','[i:leren] *Leren:* dit heb ik geleerd…','[i:samen] *Samen:* iemand die mij hielp, of die ik hielp…'],n:1},
   {t:'kompas',id:'kompas',q:'Mijn kompas',hint:KOMPASHINT},
   {t:'vorig'},
-  {t:'start',s:['*Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…'],n:1},
+  {t:'start',s:['[i:koers] *Koers:* waar ik vorige keer heen wilde, en waar ik nu ben…'],n:1},
   {t:'start',goal:1,s:['Hier wil ik nu heen…'],n:1},
   {t:'start',s:['Mijn eerste stap…'],n:1},
-  {t:'open',q:'Wat wil ik dat mijn coach weet?',n:1}],
+  {t:'open',q:'[i:coach] Wat wil ik dat mijn coach weet?',n:1}],
  2:[{t:'intro',x:'Dit deel vul je *elke keer* in. Zo zie je hoe jij verandert door het jaar.'},
   {t:'open',id:'titel',q:'*Terugblik:* mijn periode in één zin',hint:'Als het een titel had…',n:1},
   {t:'open',q:'*Challenges:* waar werkte ik aan, en welke deed er het meest toe?',n:2},
@@ -55,6 +96,7 @@ const BLENDS=[
 1:[{t:'start',s:['Deze periode werkte ik aan deze challenges:'],n:2},
  {t:'check',q:'Waar ben ik trots op?',hint:'Kies wat past.',o:['iets wat af is','iets wat ik voor het eerst durfde','dat ik doorzette','iets wat ik voor een ander deed','iets nieuws wat ik kan','iets wat ik gemaakt heb'],other:1},
  {t:'start',s:['Ik ben het meest trots op…','Dit was lastig:','Toen deed ik…'],n:2},
+ {t:'gevoel',q:'[i:gevoel] Hoe voelde het om dit te bereiken?',why:'Dat komt doordat…'},
  {t:'next',x:'Dit neem ik mee naar de volgende periode'}],
 2:[{t:'table',q:'Mijn challenges van deze periode',h:['Challenge','Wat leverde het op?','Tevreden (1–5)'],r:3},
  {t:'open',q:'Mijn hoogtepunt, en waarom juist dit?',hint:'Wat deed ik zelf waardoor het lukte?',n:3},
@@ -70,6 +112,7 @@ const BLENDS=[
 1:[{t:'start',s:['Ik wil beter worden in…']},
  {t:'stairs',q:'Mijn trap naar het doel',hint:'Schrijf op elke trede een kleine stap.'},
  {t:'start',s:['Wat mij kan tegenhouden:','Als dat gebeurt, dan doe ik…']},
+{t:'gevoel',q:'[i:gevoel] Hoe voel ik me bij mijn doel?',why:'Dat komt doordat…'},
  {t:'scale',q:'Hoe zeker ben ik dat het lukt?',hint:SCH,i:['Ik denk dat mijn doel lukt.']},
  {t:'next',x:'Mijn eerste stap, en wanneer ik die zet'}],
 2:[{t:'table',q:'Mijn doel (WOOP)',h:['','Ingevuld'],rows:WOOP},
@@ -85,6 +128,7 @@ const BLENDS=[
 {id:'motivatie',n:'Motivatie en energie',k:'#2f6db5',kiesals:'wat je energie geeft en wat jou drijft.',niv:{
 1:[{t:'two',c:[{t:'open',q:'Dit geeft mij energie',hint:'Mensen, plekken, vakken, dingen die ik doe.',n:4},{t:'open',q:'Dit kost mij energie',n:4}]},
  {t:'check',q:'Waarom doe ik mijn schoolwerk meestal?',hint:'Kies wat past.',o:['omdat het moet','om gedoe te voorkomen','omdat ik het belangrijk vind','omdat ik het leuk vind']},
+{t:'gevoel',q:'[i:gevoel] Hoe voel ik me meestal op school?',why:'Dat komt doordat…'},
  {t:'start',s:['Ik vergat de tijd toen ik…'],n:2},
  {t:'next',x:'Iets kleins dat mij meer energie kan geven'}],
 2:[{t:'table',h:['Dit geeft mij energie','Dit kost mij energie'],r:4},
@@ -100,6 +144,7 @@ const BLENDS=[
 1:[{t:'check',q:'Zo plande ik mijn werk',hint:'Kies wat past.',o:['in LEO','in een agenda of app','op papier','in mijn hoofd','samen met mijn coach','niet echt']},
  {t:'check',q:'Dit hielp mij om te leren',o:['samenvatten','het aan iemand uitleggen','oefenen en vragen maken','een schema of tekening','filmpjes','mezelf overhoren'],other:1},
  {t:'scale',q:'Hoe ging het?',hint:SCH,i:LEER},
+ {t:'gevoel',q:'[i:gevoel] Hoe voel ik me bij leren en plannen?',why:'Dat komt doordat…'},
  {t:'start',s:['Ik vroeg hulp toen…','Volgende keer probeer ik…']},
  {t:'next',x:'Dit ga ik deze periode anders doen'}],
 2:[{t:'scale',q:'Hoe ging het?',hint:SCH,i:LEER,why:'Voorbeeld'},
@@ -114,6 +159,7 @@ const BLENDS=[
 1:[{t:'start',s:['Ik werkte samen met … aan …']},
  {t:'check',q:'Mijn rol in de groep was vaak',o:['bedenker','uitvoerder','planner','leider','controleur','verbinder'],other:1},
  {t:'scale',q:'Hoe ging het?',hint:SCH,i:SAMEN},
+ {t:'gevoel',q:'[i:gevoel] Hoe voelde het samenwerken?',why:'Dat komt doordat…'},
  {t:'start',s:['Feedback die ik kreeg:','Iemand die ik deze periode hielp:']},
  {t:'next',x:'Dit wil ik in samenwerken beter doen'}],
 2:[{t:'scale',q:'Hoe ging het?',hint:SCH,i:SAMEN,why:'Voorbeeld'},
@@ -128,6 +174,7 @@ const BLENDS=[
 {id:'richting',n:'Richting',k:'#8c5fb8',kiesals:'waar je nieuwsgierig naar bent en wat je later wilt.',niv:{
 1:[{t:'words',q:'Waar word ik nieuwsgierig van?',hint:'Kies er een paar, of schrijf er zelf bij.',w:['dieren en natuur','het lichaam','techniek','computers en AI','bouwen en maken','geschiedenis','talen','kunst en ontwerp','muziek','sport en bewegen','mensen helpen','geld en ondernemen','het heelal','wat mensen denken','eten en koken','de wereld en reizen','recht en eerlijkheid','verhalen en schrijven']},
  {t:'start',s:['Een vak of onderwerp dat mij trekt:','Volgend jaar wil ik…']},
+{t:'gevoel',q:'[i:gevoel] Hoe voel ik me als ik aan later denk?',why:'Dat komt doordat…'},
  {t:'check',q:'Wat wil ik nog uitzoeken?',o:['mijn profiel','een stage','een beroep','een opleiding','een hobby'],other:1},
  {t:'next',x:'Hoe zoek ik dit uit? Bijvoorbeeld iemand vragen, een open dag of meelopen.'}],
 2:[{t:'venn',q:'Wat valt in de overlap?',l:['Wat ik leuk vind','Waar ik goed in ben','Wat ik belangrijk vind']},
